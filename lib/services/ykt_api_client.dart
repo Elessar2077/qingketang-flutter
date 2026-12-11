@@ -520,9 +520,6 @@ class YktApiClient {
       'checkin lesson=${lesson.id} status=${response.statusCode} code=$code '
       'hasSetAuth=${(response.headers['set-auth'] ?? '').isNotEmpty}',
     );
-    if (code == 50070) {
-      return const CheckinResult(code: 50070, message: '该课堂已开启动态二维码签到，请现场扫码');
-    }
     if (code != 0) {
       return CheckinResult(code: code, message: _messageFrom(data, '进班签到失败'));
     }

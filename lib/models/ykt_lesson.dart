@@ -6,7 +6,6 @@ class YktLesson {
     required this.classroom,
     required this.startTime,
     required this.raw,
-    this.requiresDynamicQr = false,
     this.isCheckedIn = false,
   });
 
@@ -16,7 +15,6 @@ class YktLesson {
   final String classroom;
   final int startTime;
   final Map<String, dynamic> raw;
-  final bool requiresDynamicQr;
   final bool isCheckedIn;
 
   factory YktLesson.fromJson(Map<String, dynamic> json) {
@@ -38,7 +36,7 @@ class YktLesson {
     );
   }
 
-  YktLesson copyWith({bool? requiresDynamicQr, bool? isCheckedIn}) {
+  YktLesson copyWith({bool? isCheckedIn}) {
     return YktLesson(
       id: id,
       name: name,
@@ -46,7 +44,6 @@ class YktLesson {
       classroom: classroom,
       startTime: startTime,
       raw: raw,
-      requiresDynamicQr: requiresDynamicQr ?? this.requiresDynamicQr,
       isCheckedIn: isCheckedIn ?? this.isCheckedIn,
     );
   }
@@ -111,5 +108,4 @@ class CheckinResult {
   final List<PresentationSummary> presentations;
 
   bool get success => code == 0;
-  bool get requiresDynamicQr => code == 50070;
 }

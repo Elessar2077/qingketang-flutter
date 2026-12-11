@@ -135,9 +135,6 @@ class HomeScreen extends StatelessWidget {
       await _openLogin(context);
       return;
     }
-    if (lesson.requiresDynamicQr && !lesson.isCheckedIn) {
-      _showMessage(context, '该课堂启用了现场动态二维码。当前版本不会伪造签到码，请在教室扫码后再进入课堂。');
-    }
     final result = await state.checkIn(lesson);
     if (!context.mounted) return;
     if (!result.success) {
@@ -423,14 +420,8 @@ class _LessonCard extends StatelessWidget {
         : '刚刚';
     final statusColor = lesson.isCheckedIn
         ? const Color(0xFF216B42)
-        : lesson.requiresDynamicQr
-        ? const Color(0xFFB85C1E)
         : Theme.of(context).colorScheme.primary;
-    final status = lesson.isCheckedIn
-        ? '已签到'
-        : lesson.requiresDynamicQr
-        ? '需现场扫码'
-        : '可签到';
+    final status = lesson.isCheckedIn ? '已签到' : '可签到';
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(17),
@@ -514,11 +505,7 @@ class _LessonCard extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onEnter,
                   icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                  label: Text(
-                    lesson.requiresDynamicQr && !lesson.isCheckedIn
-                        ? '查看提示'
-                        : '进入课堂',
-                  ),
+                  label: const Text('进入课堂'),
                 ),
               ],
             ),

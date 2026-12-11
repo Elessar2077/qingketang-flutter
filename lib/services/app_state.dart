@@ -295,16 +295,8 @@ class AppState extends ChangeNotifier {
           fetched.isNotEmpty) {
         for (var index = 0; index < lessons.length; index++) {
           final lesson = lessons[index];
-          if (lesson.requiresDynamicQr) continue;
           final result = await checkIn(lesson, notifyLoading: false);
-          if (result.requiresDynamicQr) {
-            lessons = [
-              for (final item in lessons)
-                item.id == lesson.id
-                    ? item.copyWith(requiresDynamicQr: true)
-                    : item,
-            ];
-          } else if (result.success) {
+          if (result.success) {
             lessons = [
               for (final item in lessons)
                 item.id == lesson.id ? item.copyWith(isCheckedIn: true) : item,
@@ -375,13 +367,6 @@ class AppState extends ChangeNotifier {
           for (final item in lessons)
             item.id == lesson.id ? item.copyWith(isCheckedIn: true) : item,
         ];
-      } else if (result.requiresDynamicQr) {
-        lessons = [
-          for (final item in lessons)
-            item.id == lesson.id
-                ? item.copyWith(requiresDynamicQr: true)
-                : item,
-        ];
       }
       notifyListeners();
       return result;
@@ -428,9 +413,6 @@ List<YktLesson> mergeLessonCheckinStatus(
             lesson.isCheckedIn ||
             (previousById[lesson.id]?.isCheckedIn ?? false) ||
             (tokens[lesson.id]?.isFresh ?? false),
-        requiresDynamicQr:
-            lesson.requiresDynamicQr ||
-            (previousById[lesson.id]?.requiresDynamicQr ?? false),
       ),
   ];
 }
